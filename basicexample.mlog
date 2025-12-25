@@ -1,0 +1,8 @@
+set COUNT 0
+set _MYADDR null # it is advised to make the address assignable by the end users
+set MYTYPE "application"
+set MYTYPE2 "none"
+set MYTYPE3 "none"
+set MYTYPE4 "none"
+set MNET "block-mnet-1.0"
+#your code here, which can be used by a remote client

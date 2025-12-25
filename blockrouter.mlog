@@ -1,0 +1,411 @@
+set AUTHOR "6f6626"
+set SOURCECODELINK "https://github.com/camelStyleUser/mNET/"
+set LICENSE "This code is licensed under CC0, visit https://creativecommons.org/publicdomain/zero/1.0/legalcode.txt for the license text"
+set MNET "block-mnet-1.0"
+set MYTYPE "router"
+set MYTYPE2 "none"
+set MYTYPE3 "none"
+set MYTYPE4 "none"
+#set _MYADDR to "contactlessROUTER" or to 0/null to denote that this router should not be contacted
+set BUSY 1
+set BUILDREF null
+set _MYADDR null
+set ADDRASSIGNED 0
+set COUNT 0#how many nodes do we have linked?
+set index 0
+initializenodesloop:
+op add indexer_callback @counter 1
+jump indexer always
+getlink nobj index
+write nobj @this ivarname
+op add index index 1
+jump initializenodesloop lessThan index COUNT
+set BUSY 0
+awaitaddrassign:
+jump awaitaddrassign strictEqual _MYADDR null
+set ADDRASSIGNED 1
+set TRIG 0
+jump awaittrig always
+mainloop:
+set TRIG 0
+set BUSY 0
+awaittrig:
+jump awaittrig equal TRIG 0
+#so now ADDR is set
+set BUSY 1
+set BUILDREF null
+#we are BUSY
+set STACKPTR 0
+set iter 0
+outerloop:
+set index iter
+op add indexer_callback @counter 1
+jump indexer always
+read curobj @this ivarname
+op add tree_callback @counter 1
+jump innerloopbegin always
+op add iter iter 1
+jump outerloop lessThan iter COUNT
+set ERROR 0xE1212404
+jump mainloop always
+innerloopbegin:
+op mul index STACKPTR 2
+op add indexer_callback @counter 1
+jump stack_indexer always
+write curobj @this ivarname
+op add index index 1
+op add indexer_callback @counter 1
+jump stack_indexer always
+write 0 @this ivarname
+innerloop:
+op mul index STACKPTR 2
+op add indexer_callback @counter 1
+jump stack_indexer always
+read curobj @this ivarname
+read countof curobj "COUNT"
+read addrof curobj "_MYADDR"
+jump goodaddr equal addrof ADDR
+op add index index 1
+op add indexer_callback @counter 1
+jump stack_indexer always
+read index @this ivarname
+jump goupinnerloop greaterThanEq index countof
+op add nindex index 1
+write nindex @this ivarname
+op add indexer_callback @counter 1
+jump indexer always
+read next curobj ivarname
+set index 0
+op mul limit STACKPTR 2
+jump innerloop strictEqual next @this
+loopcheckloop:
+op add indexer_callback @counter 1
+jump stack_indexer always
+read otherobj @this ivarname
+jump innerloop strictEqual otherobj next
+op add index index 2
+jump loopcheckloop lessThanEq index limit
+set curobj next
+op add STACKPTR STACKPTR 1
+jump innerloopbegin lessThan STACKPTR 32
+goupinnerloop:
+jump innerloopexit equal STACKPTR 0
+#go up
+op sub STACKPTR STACKPTR 1
+jump innerloop always
+innerloopexit:
+set @counter tree_callback
+toodeep:
+set ERROR 0x0700DEE9
+jump mainloop always
+goodaddr:
+set ERROR 0
+set BUILDREF curobj
+jump mainloop always
+indexer:
+op and off index 0xfffffffe
+op and low index 1
+op add @counter @counter off
+select ivarname equal low 0 "i0" "i1"
+set @counter indexer_callback
+select ivarname equal low 0 "i2" "i3"
+set @counter indexer_callback
+select ivarname equal low 0 "i4" "i5"
+set @counter indexer_callback
+select ivarname equal low 0 "i6" "i7"
+set @counter indexer_callback
+select ivarname equal low 0 "i8" "i9"
+set @counter indexer_callback
+select ivarname equal low 0 "i10" "i11"
+set @counter indexer_callback
+select ivarname equal low 0 "i12" "i13"
+set @counter indexer_callback
+select ivarname equal low 0 "i14" "i15"
+set @counter indexer_callback
+select ivarname equal low 0 "i16" "i17"
+set @counter indexer_callback
+select ivarname equal low 0 "i18" "i19"
+set @counter indexer_callback
+select ivarname equal low 0 "i20" "i21"
+set @counter indexer_callback
+select ivarname equal low 0 "i22" "i23"
+set @counter indexer_callback
+select ivarname equal low 0 "i24" "i25"
+set @counter indexer_callback
+select ivarname equal low 0 "i26" "i27"
+set @counter indexer_callback
+select ivarname equal low 0 "i28" "i29"
+set @counter indexer_callback
+select ivarname equal low 0 "i30" "i31"
+set @counter indexer_callback
+select ivarname equal low 0 "i32" "i33"
+set @counter indexer_callback
+select ivarname equal low 0 "i34" "i35"
+set @counter indexer_callback
+select ivarname equal low 0 "i36" "i37"
+set @counter indexer_callback
+select ivarname equal low 0 "i38" "i39"
+set @counter indexer_callback
+select ivarname equal low 0 "i40" "i41"
+set @counter indexer_callback
+select ivarname equal low 0 "i42" "i43"
+set @counter indexer_callback
+select ivarname equal low 0 "i44" "i45"
+set @counter indexer_callback
+select ivarname equal low 0 "i46" "i47"
+set @counter indexer_callback
+select ivarname equal low 0 "i48" "i49"
+set @counter indexer_callback
+select ivarname equal low 0 "i50" "i51"
+set @counter indexer_callback
+select ivarname equal low 0 "i52" "i53"
+set @counter indexer_callback
+select ivarname equal low 0 "i54" "i55"
+set @counter indexer_callback
+select ivarname equal low 0 "i56" "i57"
+set @counter indexer_callback
+select ivarname equal low 0 "i58" "i59"
+set @counter indexer_callback
+select ivarname equal low 0 "i60" "i61"
+set @counter indexer_callback
+select ivarname equal low 0 "i62" "i63"
+set @counter indexer_callback
+select ivarname equal low 0 "i64" "i65"
+set @counter indexer_callback
+select ivarname equal low 0 "i66" "i67"
+set @counter indexer_callback
+select ivarname equal low 0 "i68" "i69"
+set @counter indexer_callback
+select ivarname equal low 0 "i70" "i71"
+set @counter indexer_callback
+select ivarname equal low 0 "i72" "i73"
+set @counter indexer_callback
+select ivarname equal low 0 "i74" "i75"
+set @counter indexer_callback
+select ivarname equal low 0 "i76" "i77"
+set @counter indexer_callback
+select ivarname equal low 0 "i78" "i79"
+set @counter indexer_callback
+select ivarname equal low 0 "i80" "i81"
+set @counter indexer_callback
+select ivarname equal low 0 "i82" "i83"
+set @counter indexer_callback
+select ivarname equal low 0 "i84" "i85"
+set @counter indexer_callback
+select ivarname equal low 0 "i86" "i87"
+set @counter indexer_callback
+select ivarname equal low 0 "i88" "i89"
+set @counter indexer_callback
+select ivarname equal low 0 "i90" "i91"
+set @counter indexer_callback
+select ivarname equal low 0 "i92" "i93"
+set @counter indexer_callback
+select ivarname equal low 0 "i94" "i95"
+set @counter indexer_callback
+select ivarname equal low 0 "i96" "i97"
+set @counter indexer_callback
+select ivarname equal low 0 "i98" "i99"
+set @counter indexer_callback
+select ivarname equal low 0 "i100" "i101"
+set @counter indexer_callback
+select ivarname equal low 0 "i102" "i103"
+set @counter indexer_callback
+select ivarname equal low 0 "i104" "i105"
+set @counter indexer_callback
+select ivarname equal low 0 "i106" "i107"
+set @counter indexer_callback
+select ivarname equal low 0 "i108" "i109"
+set @counter indexer_callback
+select ivarname equal low 0 "i110" "i111"
+set @counter indexer_callback
+select ivarname equal low 0 "i112" "i113"
+set @counter indexer_callback
+select ivarname equal low 0 "i114" "i115"
+set @counter indexer_callback
+select ivarname equal low 0 "i116" "i117"
+set @counter indexer_callback
+select ivarname equal low 0 "i118" "i119"
+set @counter indexer_callback
+select ivarname equal low 0 "i120" "i121"
+set @counter indexer_callback
+select ivarname equal low 0 "i122" "i123"
+set @counter indexer_callback
+select ivarname equal low 0 "i124" "i125"
+set @counter indexer_callback
+select ivarname equal low 0 "i126" "i127"
+set @counter indexer_callback
+stack_indexer:
+op and off index 0xfffffffe
+op and low index 1
+op add @counter @counter off
+select ivarname equal low 0 "h0" "h1"
+set @counter indexer_callback
+select ivarname equal low 0 "h2" "h3"
+set @counter indexer_callback
+select ivarname equal low 0 "h4" "h5"
+set @counter indexer_callback
+select ivarname equal low 0 "h6" "h7"
+set @counter indexer_callback
+select ivarname equal low 0 "h8" "h9"
+set @counter indexer_callback
+select ivarname equal low 0 "h10" "h11"
+set @counter indexer_callback
+select ivarname equal low 0 "h12" "h13"
+set @counter indexer_callback
+select ivarname equal low 0 "h14" "h15"
+set @counter indexer_callback
+select ivarname equal low 0 "h16" "h17"
+set @counter indexer_callback
+select ivarname equal low 0 "h18" "h19"
+set @counter indexer_callback
+select ivarname equal low 0 "h20" "h21"
+set @counter indexer_callback
+select ivarname equal low 0 "h22" "h23"
+set @counter indexer_callback
+select ivarname equal low 0 "h24" "h25"
+set @counter indexer_callback
+select ivarname equal low 0 "h26" "h27"
+set @counter indexer_callback
+select ivarname equal low 0 "h28" "h29"
+set @counter indexer_callback
+select ivarname equal low 0 "h30" "h31"
+set @counter indexer_callback
+select ivarname equal low 0 "h32" "h33"
+set @counter indexer_callback
+select ivarname equal low 0 "h34" "h35"
+set @counter indexer_callback
+select ivarname equal low 0 "h36" "h37"
+set @counter indexer_callback
+select ivarname equal low 0 "h38" "h39"
+set @counter indexer_callback
+select ivarname equal low 0 "h40" "h41"
+set @counter indexer_callback
+select ivarname equal low 0 "h42" "h43"
+set @counter indexer_callback
+select ivarname equal low 0 "h44" "h45"
+set @counter indexer_callback
+select ivarname equal low 0 "h46" "h47"
+set @counter indexer_callback
+select ivarname equal low 0 "h48" "h49"
+set @counter indexer_callback
+select ivarname equal low 0 "h50" "h51"
+set @counter indexer_callback
+select ivarname equal low 0 "h52" "h53"
+set @counter indexer_callback
+select ivarname equal low 0 "h54" "h55"
+set @counter indexer_callback
+select ivarname equal low 0 "h56" "h57"
+set @counter indexer_callback
+select ivarname equal low 0 "h58" "h59"
+set @counter indexer_callback
+select ivarname equal low 0 "h60" "h61"
+set @counter indexer_callback
+select ivarname equal low 0 "h62" "h63"
+set @counter indexer_callback
+select ivarname equal low 0 "h64" "h65"
+set @counter indexer_callback
+select ivarname equal low 0 "h66" "h67"
+set @counter indexer_callback
+select ivarname equal low 0 "h68" "h69"
+set @counter indexer_callback
+select ivarname equal low 0 "h70" "h71"
+set @counter indexer_callback
+select ivarname equal low 0 "h72" "h73"
+set @counter indexer_callback
+select ivarname equal low 0 "h74" "h75"
+set @counter indexer_callback
+select ivarname equal low 0 "h76" "h77"
+set @counter indexer_callback
+select ivarname equal low 0 "h78" "h79"
+set @counter indexer_callback
+select ivarname equal low 0 "h80" "h81"
+set @counter indexer_callback
+select ivarname equal low 0 "h82" "h83"
+set @counter indexer_callback
+select ivarname equal low 0 "h84" "h85"
+set @counter indexer_callback
+select ivarname equal low 0 "h86" "h87"
+set @counter indexer_callback
+select ivarname equal low 0 "h88" "h89"
+set @counter indexer_callback
+select ivarname equal low 0 "h90" "h91"
+set @counter indexer_callback
+select ivarname equal low 0 "h92" "h93"
+set @counter indexer_callback
+select ivarname equal low 0 "h94" "h95"
+set @counter indexer_callback
+select ivarname equal low 0 "h96" "h97"
+set @counter indexer_callback
+select ivarname equal low 0 "h98" "h99"
+set @counter indexer_callback
+select ivarname equal low 0 "h100" "h101"
+set @counter indexer_callback
+select ivarname equal low 0 "h102" "h103"
+set @counter indexer_callback
+select ivarname equal low 0 "h104" "h105"
+set @counter indexer_callback
+select ivarname equal low 0 "h106" "h107"
+set @counter indexer_callback
+select ivarname equal low 0 "h108" "h109"
+set @counter indexer_callback
+select ivarname equal low 0 "h110" "h111"
+set @counter indexer_callback
+select ivarname equal low 0 "h112" "h113"
+set @counter indexer_callback
+select ivarname equal low 0 "h114" "h115"
+set @counter indexer_callback
+select ivarname equal low 0 "h116" "h117"
+set @counter indexer_callback
+select ivarname equal low 0 "h118" "h119"
+set @counter indexer_callback
+select ivarname equal low 0 "h120" "h121"
+set @counter indexer_callback
+select ivarname equal low 0 "h122" "h123"
+set @counter indexer_callback
+select ivarname equal low 0 "h124" "h125"
+set @counter indexer_callback
+select ivarname equal low 0 "h126" "h127"
+set @counter indexer_callback
+draw triangle h0 h1 h2 h3 h4 h5
+draw triangle h6 h7 h8 h9 h10 h11
+draw triangle h12 h13 h14 h15 h16 h17
+draw triangle h18 h19 h20 h21 h22 h23
+draw triangle h24 h25 h26 h27 h28 h29
+draw triangle h30 h31 h32 h33 h34 h35
+draw triangle h36 h37 h38 h39 h40 h41
+draw triangle h42 h43 h44 h45 h46 h47
+draw triangle h48 h49 h50 h51 h52 h53
+draw triangle h54 h55 h56 h57 h58 h59
+draw triangle h60 h61 h62 h63 h64 h65
+draw triangle h66 h67 h68 h69 h70 h71
+draw triangle h72 h73 h74 h75 h76 h77
+draw triangle h78 h79 h80 h81 h82 h83
+draw triangle h84 h85 h86 h87 h88 h89
+draw triangle h90 h91 h92 h93 h94 h95
+draw triangle h96 h97 h98 h99 h100 h101
+draw triangle h102 h103 h104 h105 h106 h107
+draw triangle h108 h109 h110 h111 h112 h113
+draw triangle h114 h115 h116 h117 h118 h119
+draw triangle h120 h121 h122 h123 h124 h125
+draw triangle h126 h127 i126 i127 0 0
+draw triangle i0 i1 i2 i3 i4 i5
+draw triangle i6 i7 i8 i9 i10 i11
+draw triangle i12 i13 i14 i15 i16 i17
+draw triangle i18 i19 i20 i21 i22 i23
+draw triangle i24 i25 i26 i27 i28 i29
+draw triangle i30 i31 i32 i33 i34 i35
+draw triangle i36 i37 i38 i39 i40 i41
+draw triangle i42 i43 i44 i45 i46 i47
+draw triangle i48 i49 i50 i51 i52 i53
+draw triangle i54 i55 i56 i57 i58 i59
+draw triangle i60 i61 i62 i63 i64 i65
+draw triangle i66 i67 i68 i69 i70 i71
+draw triangle i72 i73 i74 i75 i76 i77
+draw triangle i78 i79 i80 i81 i82 i83
+draw triangle i84 i85 i86 i87 i88 i89
+draw triangle i90 i91 i92 i93 i94 i95
+draw triangle i96 i97 i98 i99 i100 i101
+draw triangle i102 i103 i104 i105 i106 i107
+draw triangle i108 i109 i110 i111 i112 i113
+draw triangle i114 i115 i116 i117 i118 i119
+draw triangle i120 i121 i122 i123 i124 i125
