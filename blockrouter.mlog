@@ -87,7 +87,7 @@ op add index index 2
 jump loopcheckloop lessThanEq index limit
 set curobj next
 op add STACKPTR STACKPTR 1
-jump innerloopbegin lessThan STACKPTR 32
+jump innerloopbegin lessThan STACKPTR 64
 goupinnerloop:
 jump innerloopexit equal STACKPTR 0
 #go up
